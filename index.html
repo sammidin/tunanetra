@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Aid - Mata Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Load TensorFlow.js and COCO-SSD model -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Vision Aid</h1>
+            <p id="status">Menginisialisasi kamera...</p>
+        </header>
+
+        <div class="camera-wrapper">
+            <video id="webcam" autoplay muted playsinline></video>
+            <canvas id="canvas"></canvas>
+            <div class="scan-overlay"></div>
+        </div>
+
+        <div class="info-panel">
+            <div class="detection-box">
+                <span class="label">Melihat:</span>
+                <span id="label-text">Menunggu...</span>
+            </div>
+            <button id="start-btn" class="primary-btn">Mulai Deteksi</button>
+        </div>
+
+        <div class="instruction">
+            <p>Gerakkan kamera ke arah benda untuk mendengarkan informasi.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+                .then(() => console.log('Service Worker Registered'));
+        }
+    </script>
+</body>
+
+</html>
